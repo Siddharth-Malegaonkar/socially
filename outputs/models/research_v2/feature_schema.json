@@ -1,0 +1,15 @@
+{
+  "features": [
+    "publish_hour",
+    "publish_dayofweek",
+    "publish_month",
+    "channel_median_eng",
+    "channel_video_count"
+  ],
+  "target": {
+    "ratio": "likes / max(views, 1)",
+    "log": "log10(max(ratio, 1e-6))",
+    "interpretation": "observed likes-to-views ratio at first trending observation"
+  },
+  "missing_history": "channel_median_eng stays missing for training-fitted median imputation; channel_video_count=0"
+}

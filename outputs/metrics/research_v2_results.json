@@ -1,0 +1,512 @@
+{
+  "experiment": "Socially Engagement Prediction Research V2",
+  "training_timestamp_utc": "2026-12-07T14:41:44.016970+00:00",
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.2.0",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "seed": 42,
+  "target": {
+    "ratio": "likes / max(views, 1)",
+    "log": "log10(max(ratio, 1e-6))",
+    "interpretation": "observed likes-to-views ratio at first trending observation"
+  },
+  "features": [
+    "publish_hour",
+    "publish_dayofweek",
+    "publish_month",
+    "channel_median_eng",
+    "channel_video_count"
+  ],
+  "observation_buffer_days": 2,
+  "hyperparameters": {
+    "Median baseline": {
+      "strategy": "median"
+    },
+    "Ridge": {
+      "alpha": 1.0
+    },
+    "Random Forest": {
+      "n_estimators": 300,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "random_state": 42
+    },
+    "XGBoost": {
+      "n_estimators": 500,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5,
+      "random_state": 42
+    }
+  },
+  "dataset_audit": {
+    "source": "Kaggle Trending YouTube Video Statistics, India (INvideos.csv)",
+    "raw": {
+      "rows": 37352,
+      "columns": 16,
+      "column_names": [
+        "video_id",
+        "trending_date",
+        "title",
+        "channel_title",
+        "category_id",
+        "publish_time",
+        "tags",
+        "views",
+        "likes",
+        "dislikes",
+        "comment_count",
+        "thumbnail_link",
+        "comments_disabled",
+        "ratings_disabled",
+        "video_error_or_removed",
+        "description"
+      ]
+    },
+    "cleaned": {
+      "rows": 16306,
+      "columns": 17,
+      "column_names": [
+        "video_id",
+        "trending_date",
+        "title",
+        "channel_title",
+        "category_id",
+        "publish_time",
+        "tags",
+        "views",
+        "likes",
+        "dislikes",
+        "comment_count",
+        "thumbnail_link",
+        "comments_disabled",
+        "ratings_disabled",
+        "video_error_or_removed",
+        "description",
+        "category_name"
+      ]
+    },
+    "unique_video_ids_cleaned": 16306,
+    "unique_channels_cleaned": 1421,
+    "row_reduction": {
+      "removed_or_broken_rows": 11,
+      "exact_duplicate_rows_after_removed_filter": 4261,
+      "extra_daily_observations_removed_by_video_deduplication": 16774,
+      "raw_minus_cleaned": 21046
+    },
+    "valid_experiment_records": 16306,
+    "unusable_timestamp_rows_in_cleaned": {
+      "invalid_publish_time": 0,
+      "invalid_trending_observation_date": 0
+    },
+    "date_ranges": {
+      "publication_utc": [
+        "2017-05-27 20:27:30+00:00",
+        "2018-06-13 18:05:15+00:00"
+      ],
+      "trending_observation_day": [
+        "2017-11-14",
+        "2018-06-14"
+      ]
+    },
+    "missing_values_raw": {
+      "video_id": 0,
+      "trending_date": 0,
+      "title": 0,
+      "channel_title": 0,
+      "category_id": 0,
+      "publish_time": 0,
+      "tags": 0,
+      "views": 0,
+      "likes": 0,
+      "dislikes": 0,
+      "comment_count": 0,
+      "thumbnail_link": 0,
+      "comments_disabled": 0,
+      "ratings_disabled": 0,
+      "video_error_or_removed": 0,
+      "description": 561
+    },
+    "missing_values_cleaned": {
+      "video_id": 0,
+      "trending_date": 0,
+      "title": 0,
+      "channel_title": 0,
+      "category_id": 0,
+      "publish_time": 0,
+      "tags": 0,
+      "views": 0,
+      "likes": 0,
+      "dislikes": 0,
+      "comment_count": 0,
+      "thumbnail_link": 0,
+      "comments_disabled": 0,
+      "ratings_disabled": 0,
+      "video_error_or_removed": 0,
+      "description": 0,
+      "category_name": 69
+    },
+    "duplicate_video_ids_raw_extra_rows": 21045,
+    "duplicate_video_ids_cleaned_extra_rows": 0,
+    "category_distribution": {
+      "Entertainment": 7558,
+      "News & Politics": 2506,
+      "People & Blogs": 1231,
+      "Music": 1214,
+      "Comedy": 1116,
+      "Education": 798,
+      "Film & Animation": 519,
+      "Howto & Style": 479,
+      "Sports": 346,
+      "Science & Technology": 301,
+      "Shows": 109,
+      "Unknown": 69,
+      "Autos & Vehicles": 33,
+      "Gaming": 20,
+      "Travel & Events": 4,
+      "Movies": 2,
+      "Pets & Animals": 1
+    },
+    "target_ratio": {
+      "count": 16306,
+      "min": 0.0,
+      "median": 0.008247244175141905,
+      "mean": 0.021713912606112884,
+      "max": 0.381917078909087,
+      "zero_view_rows": 0
+    },
+    "target_log10": {
+      "count": 16306,
+      "min": -6.0,
+      "median": -2.0836911475400415,
+      "mean": -2.073885066156948,
+      "max": -0.4180309200238418,
+      "std": 0.8089790970481882
+    },
+    "split": {
+      "strategy": "grouped chronological 60/20/20 by unique publish_time",
+      "validation_start": "2018-03-05T13:30:44+00:00",
+      "test_start": "2018-04-24T10:29:33+00:00",
+      "train_candidates": 9783,
+      "validation": 3258,
+      "test": 3265,
+      "train_video_ids": 9783,
+      "validation_video_ids": 3258,
+      "test_video_ids": 3265,
+      "selection_train_rows_with_observed_labels": 9579,
+      "selection_train_observation_cutoff": "2018-03-03",
+      "final_fit_candidates": 13041,
+      "final_fit_rows_with_observed_labels": 12881,
+      "final_fit_observation_cutoff": "2018-04-22",
+      "final_test_rows": 3265,
+      "seen_channel_test_rows": 2839,
+      "unseen_channel_test_rows": 426,
+      "duplicate_ids_across_partitions": false
+    },
+    "feature_availability": {
+      "observation_date_column": "trending_date",
+      "observation_precision": "day only; exact clock time and source timezone unavailable",
+      "buffer": "only observations on or before publication UTC date minus two calendar days are eligible",
+      "current_video_target_excluded": true,
+      "features": [
+        "publish_hour",
+        "publish_dayofweek",
+        "publish_month",
+        "channel_median_eng",
+        "channel_video_count"
+      ],
+      "no_history_strategy": "channel_median_eng stays missing for training-fitted median imputation; channel_video_count=0"
+    }
+  },
+  "split": {
+    "strategy": "grouped chronological 60/20/20 by unique publish_time",
+    "validation_start": "2018-03-05T13:30:44+00:00",
+    "test_start": "2018-04-24T10:29:33+00:00",
+    "train_candidates": 9783,
+    "validation": 3258,
+    "test": 3265,
+    "train_video_ids": 9783,
+    "validation_video_ids": 3258,
+    "test_video_ids": 3265,
+    "selection_train_rows_with_observed_labels": 9579,
+    "selection_train_observation_cutoff": "2018-03-03",
+    "final_fit_candidates": 13041,
+    "final_fit_rows_with_observed_labels": 12881,
+    "final_fit_observation_cutoff": "2018-04-22",
+    "final_test_rows": 3265,
+    "seen_channel_test_rows": 2839,
+    "unseen_channel_test_rows": 426,
+    "duplicate_ids_across_partitions": false
+  },
+  "validation": {
+    "Median baseline": {
+      "n": 3258,
+      "r2_log10": -0.0009619046287987487,
+      "rmse_log10": 0.8251496612990397,
+      "mae_log10": 0.5182057392848328,
+      "mse_log10": 0.6808719635419199,
+      "r2_ratio": -0.2079593090891676,
+      "rmse_ratio": 0.03289025807052507,
+      "mae_ratio": 0.017384863180867238,
+      "mse_ratio": 0.0010817690759457397,
+      "rmse_percentage_points": 3.289025807052507,
+      "mae_percentage_points": 1.7384863180867238
+    },
+    "Ridge": {
+      "n": 3258,
+      "r2_log10": 0.24789530107843705,
+      "rmse_log10": 0.7152586229076275,
+      "mae_log10": 0.4260350261069683,
+      "mse_log10": 0.5115948976437158,
+      "r2_ratio": -60.58037487418716,
+      "rmse_ratio": 0.23483471223228955,
+      "mae_ratio": 0.025199913742391274,
+      "mse_ratio": 0.05514734206922224,
+      "rmse_percentage_points": 23.483471223228953,
+      "mae_percentage_points": 2.5199913742391273
+    },
+    "Random Forest": {
+      "n": 3258,
+      "r2_log10": 0.4302797046390531,
+      "rmse_log10": 0.6225221326271522,
+      "mae_log10": 0.2827266755538006,
+      "mse_log10": 0.3875338056106576,
+      "r2_ratio": 0.7444848999014066,
+      "rmse_ratio": 0.015126881819389733,
+      "mae_ratio": 0.0074269341601803695,
+      "mse_ratio": 0.00022882255357778366,
+      "rmse_percentage_points": 1.5126881819389733,
+      "mae_percentage_points": 0.742693416018037
+    },
+    "XGBoost": {
+      "n": 3258,
+      "r2_log10": 0.29558014270498745,
+      "rmse_log10": 0.692212992005658,
+      "mae_log10": 0.3211964662336599,
+      "mse_log10": 0.47915882630142514,
+      "r2_ratio": 0.6317087145817688,
+      "rmse_ratio": 0.018160878375722618,
+      "mae_ratio": 0.00861366725724177,
+      "mse_ratio": 0.0003298175033777894,
+      "rmse_percentage_points": 1.8160878375722618,
+      "mae_percentage_points": 0.8613667257241769
+    }
+  },
+  "cross_validation": {
+    "Median baseline": {
+      "rmse_log10_mean": 0.8421663299421611,
+      "rmse_log10_std": 0.03847890820631139,
+      "fold_values": [
+        0.8224256902815914,
+        0.8211217470837321,
+        0.847590307784238,
+        0.8127549686904011,
+        0.9069389358708432
+      ]
+    },
+    "Ridge": {
+      "rmse_log10_mean": 0.736633913373786,
+      "rmse_log10_std": 0.05827549120127963,
+      "fold_values": [
+        0.8093994123885383,
+        0.696574227132384,
+        0.74490599622561,
+        0.662402459708127,
+        0.7698874714142704
+      ]
+    },
+    "Random Forest": {
+      "rmse_log10_mean": 0.5024843024485853,
+      "rmse_log10_std": 0.043630789191499424,
+      "fold_values": [
+        0.5334631264135187,
+        0.4625345416869682,
+        0.49134585895069127,
+        0.46389408725492537,
+        0.5611838979368229
+      ]
+    },
+    "XGBoost": {
+      "rmse_log10_mean": 0.5379100066851341,
+      "rmse_log10_std": 0.04606696712715405,
+      "fold_values": [
+        0.5899959920007989,
+        0.5191216248784764,
+        0.5261353980252333,
+        0.47688695525938823,
+        0.5774100632617738
+      ]
+    }
+  },
+  "final_test": {
+    "Median baseline": {
+      "n": 3265,
+      "r2_log10": -0.05498759162574118,
+      "rmse_log10": 0.6951403008210774,
+      "mae_log10": 0.491521325022195,
+      "mse_log10": 0.4832200378256179,
+      "r2_ratio": -0.2938723680828801,
+      "rmse_ratio": 0.03582613744159923,
+      "mae_ratio": 0.02018000956326593,
+      "mse_ratio": 0.001283512123984358,
+      "rmse_percentage_points": 3.582613744159923,
+      "mae_percentage_points": 2.018000956326593
+    },
+    "Ridge": {
+      "n": 3265,
+      "r2_log10": 0.36527124715233317,
+      "rmse_log10": 0.5391913019576927,
+      "mae_log10": 0.33615931886934475,
+      "mse_log10": 0.29072726010683175,
+      "r2_ratio": -8.348973455452722,
+      "rmse_ratio": 0.09630220517585986,
+      "mae_ratio": 0.02126833419947961,
+      "mse_ratio": 0.009274114721733409,
+      "rmse_percentage_points": 9.630220517585986,
+      "mae_percentage_points": 2.126833419947961
+    },
+    "Random Forest": {
+      "n": 3265,
+      "r2_log10": 0.5802704634254832,
+      "rmse_log10": 0.4384636123874995,
+      "mae_log10": 0.20984292658926132,
+      "mse_log10": 0.19225033938789537,
+      "r2_ratio": 0.706801104125732,
+      "rmse_ratio": 0.01705436029789144,
+      "mae_ratio": 0.008356067817879948,
+      "mse_ratio": 0.0002908512051702959,
+      "rmse_percentage_points": 1.7054360297891442,
+      "mae_percentage_points": 0.8356067817879947
+    },
+    "XGBoost": {
+      "n": 3265,
+      "r2_log10": 0.5482128232418269,
+      "rmse_log10": 0.45489979559541227,
+      "mae_log10": 0.23534875464391142,
+      "mse_log10": 0.20693382403274785,
+      "r2_ratio": 0.6665749576408446,
+      "rmse_ratio": 0.018186677938319146,
+      "mae_ratio": 0.00887643342076279,
+      "mse_ratio": 0.00033075525443214437,
+      "rmse_percentage_points": 1.8186677938319147,
+      "mae_percentage_points": 0.887643342076279
+    }
+  },
+  "selected_model": "Random Forest",
+  "selected_model_selection_rule": "lowest chronological validation RMSE on log10 target among Ridge, Random Forest, XGBoost; final test not used for selection",
+  "selected_model_train_in_sample": {
+    "n": 12881,
+    "r2_log10": 0.7234107473081297,
+    "rmse_log10": 0.4396563001330633,
+    "mae_log10": 0.2242953482842323,
+    "mse_log10": 0.1932976622466942,
+    "r2_ratio": 0.7767571385123597,
+    "rmse_ratio": 0.0142832512526273,
+    "mae_ratio": 0.00643220619519269,
+    "mse_ratio": 0.0002040112663456793,
+    "rmse_percentage_points": 1.42832512526273,
+    "mae_percentage_points": 0.643220619519269
+  },
+  "selected_model_validation": {
+    "n": 3258,
+    "r2_log10": 0.4302797046390531,
+    "rmse_log10": 0.6225221326271522,
+    "mae_log10": 0.2827266755538006,
+    "mse_log10": 0.3875338056106576,
+    "r2_ratio": 0.7444848999014066,
+    "rmse_ratio": 0.015126881819389733,
+    "mae_ratio": 0.0074269341601803695,
+    "mse_ratio": 0.00022882255357778366,
+    "rmse_percentage_points": 1.5126881819389733,
+    "mae_percentage_points": 0.742693416018037
+  },
+  "selected_model_final_test": {
+    "n": 3265,
+    "r2_log10": 0.5802704634254832,
+    "rmse_log10": 0.4384636123874995,
+    "mae_log10": 0.20984292658926132,
+    "mse_log10": 0.19225033938789537,
+    "r2_ratio": 0.706801104125732,
+    "rmse_ratio": 0.01705436029789144,
+    "mae_ratio": 0.008356067817879948,
+    "mse_ratio": 0.0002908512051702959,
+    "rmse_percentage_points": 1.7054360297891442,
+    "mae_percentage_points": 0.8356067817879947
+  },
+  "selected_model_test_seen_unseen_channels": {
+    "seen": {
+      "n": 2839,
+      "r2_log10": 0.6064944046675259,
+      "rmse_log10": 0.4274883661045518,
+      "mae_log10": 0.2018746789331848,
+      "mse_log10": 0.18274630315473933,
+      "r2_ratio": 0.7552263231342311,
+      "rmse_ratio": 0.015329207142788641,
+      "mae_ratio": 0.00758281861019597,
+      "mse_ratio": 0.00023498459162652228,
+      "rmse_percentage_points": 1.5329207142788641,
+      "mae_percentage_points": 0.758281861019597
+    },
+    "unseen": {
+      "n": 426,
+      "r2_log10": 0.35563538593783806,
+      "rmse_log10": 0.5055573864538622,
+      "mae_log10": 0.2629458728230673,
+      "mse_log10": 0.2555882709980597,
+      "r2_ratio": 0.43188898798656694,
+      "rmse_ratio": 0.025751973772447145,
+      "mae_ratio": 0.013509247396787952,
+      "mse_ratio": 0.0006631641531768057,
+      "rmse_percentage_points": 2.5751973772447148,
+      "mae_percentage_points": 1.3509247396787951
+    }
+  },
+  "v1_reported_metrics": {
+    "Median baseline": {
+      "r2_log": -0.006,
+      "rmse_log": 0.6793,
+      "mae_log": 0.4845
+    },
+    "Ridge": {
+      "r2_log": 0.7834,
+      "rmse_log": 0.3152,
+      "mae_log": 0.2396
+    },
+    "Random Forest": {
+      "r2_log": 0.8638,
+      "rmse_log": 0.25,
+      "mae_log": 0.1631
+    },
+    "XGBoost": {
+      "r2_log": 0.8611,
+      "rmse_log": 0.2524,
+      "mae_log": 0.1681
+    }
+  },
+  "v1_v2_comparison_note": "Not directly comparable: V1 used the original 80/20 split, 14 features (including leaked/unavailable fields), while V2 uses grouped chronological 60/20/20, observation-time label cutoffs, and five retained features.",
+  "figures": [
+    "01_dataset_reduction",
+    "02_category_distribution",
+    "03_target_distribution",
+    "04_chronological_splits",
+    "05_model_r2",
+    "06_model_rmse",
+    "07_model_mae",
+    "08_actual_vs_predicted",
+    "09_residual_distribution",
+    "10_permutation_importance",
+    "11_chronological_cv_performance",
+    "12_v1_v2_contextual_comparison"
+  ],
+  "figure_formats": [
+    "300-DPI PNG",
+    "vector PDF"
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Socially</title>
+  <rect width="96" height="96" rx="25" fill="#334155"/>
+  <path d="M24 62V46m18 16V31m18 31V40m18 22V25" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M42 31v14" stroke="#C65D32" stroke-width="9" stroke-linecap="round"/>
+</svg>
