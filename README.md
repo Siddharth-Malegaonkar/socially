@@ -1,6 +1,6 @@
 # Socially — AI-Powered Social Media Creator Intelligence Platform
 
-Socially is an approximately 40%-complete final-year Computer Engineering prototype for creator intelligence. The current application provides public YouTube channel lookup, descriptive account observations, and a leakage-audited engagement prediction experiment. Content recommendation, trend forecasting, AI content generation, Instagram integration, authentication, and database-backed storage remain planned or unvalidated.
+Socially is an AI-assisted creator intelligence dashboard built with Python and Streamlit. It helps creators explore public YouTube channel activity and estimate video engagement using a research model trained on historical India trending-video data. The current application includes public channel lookup, descriptive channel and video analytics, and a leakage-aware engagement prediction workflow. Content recommendations, trend forecasting, AI content generation, Instagram connectivity, user authentication, and database-backed storage are planned extensions that have not yet been validated.
 
 ## Setup
 
